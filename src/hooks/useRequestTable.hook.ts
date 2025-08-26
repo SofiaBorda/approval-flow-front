@@ -26,6 +26,8 @@ export function useRequestTable(userId: string, role: string, rowsPerPage: numbe
     };
     try {
       const data = await fetchRequestsByFilter(params);
+      console.log("Fetched requests data:", data);
+      setRequests(data.data);
       setTotalPages(data.totalPages);
     } catch (err) {
       console.error("Error fetching requests:", err);

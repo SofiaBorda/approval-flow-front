@@ -63,10 +63,9 @@ export const updateRequest = async (
 };
 
 export const fetchRequestsByFilter = async (params: FetchRequestsParams) => {
-  console.log('Llega aquí', params)
   const res = await axios.post(`${API_URL}/requests/filter`, params, {
     headers: { "Content-Type": "application/json" },
   });
-  console.log('alo', res)
+  console.log('Respuesta', res)
   return res.data;
 };
